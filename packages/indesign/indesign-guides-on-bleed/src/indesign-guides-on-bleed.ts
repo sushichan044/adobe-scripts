@@ -12,7 +12,8 @@ import type {
   Document,
   DocumentPreference,
   LayoutWindow,
-  MasterSpread,
+  Page,
+  Spread,
   StoryWindow,
   Window,
 } from "indesign";
@@ -20,32 +21,73 @@ import type {
 const LABEL = "bleedGuide";
 const GUIDE_COLOR = UIColors.MAGENTA;
 
-function findActiveMaster(): MasterSpread | null {
+type Bleed = ReturnType<typeof readBleed>;
+
+interface PageRect {
+  page: Page<Spread>;
+  top: number;
+  left: number;
+  bottom: number;
+  right: number;
+}
+
+function findActiveSpread(): Spread | null {
   const win = app.activeWindow;
   if (!isLayoutWindow(win)) return null;
 
   const spread = win.activeSpread;
-  return spread.constructorName === "MasterSpread" ? spread : null;
+  return spread.constructorName === "Spread" ? spread : null;
 }
 
 function isLayoutWindow(win: Window | LayoutWindow | StoryWindow): win is LayoutWindow {
   return win.constructorName === "LayoutWindow";
 }
 
-function createBleedGuides(master: MasterSpread) {
-  const doc = app.activeDocument;
+function createBleedGuides(doc: Document, spread: Spread) {
   withSpreadPointCoordinates(doc, () => {
     const bleed = readBleed(doc.documentPreferences);
-    removeOldGuides(master);
+    removeOldGuides(spread);
 
-    const edge = spreadTrimBounds(master);
-    const lr = sideOffsets(master, bleed);
+    const rects = pageRects(spread);
+    const leftmost = rects.reduce((a, b) => (b.left < a.left ? b : a));
+    const rightmost = rects.reduce((a, b) => (b.right > a.right ? b : a));
+    const top = Math.min(...rects.map((r) => r.top));
+    const bottom = Math.max(...rects.map((r) => r.bottom));
 
-    addGuide(master, HorizontalOrVertical.HORIZONTAL, edge.top - bleed.top);
-    addGuide(master, HorizontalOrVertical.HORIZONTAL, edge.bottom + bleed.bottom);
-    addGuide(master, HorizontalOrVertical.VERTICAL, edge.left - lr.left);
-    addGuide(master, HorizontalOrVertical.VERTICAL, edge.right + lr.right);
+    addGuide(spread, HorizontalOrVertical.HORIZONTAL, top - bleed.top);
+    addGuide(spread, HorizontalOrVertical.HORIZONTAL, bottom + bleed.bottom);
+    addGuide(
+      spread,
+      HorizontalOrVertical.VERTICAL,
+      leftmost.left - leftBleedOf(leftmost.page, bleed),
+    );
+    addGuide(
+      spread,
+      HorizontalOrVertical.VERTICAL,
+      rightmost.right + rightBleedOf(rightmost.page, bleed),
+    );
   });
+}
+
+function pageRects(spread: Spread): PageRect[] {
+  const rects: PageRect[] = [];
+  for (let i = 0; i < spread.pages.length; i++) {
+    const page = spread.pages.item(i);
+    const [top, left, bottom, right] = page.bounds;
+    if (top === undefined || left === undefined || bottom === undefined || right === undefined) {
+      throw new Error("ページの bounds を取得できませんでした。");
+    }
+    rects.push({ page, top, left, bottom, right });
+  }
+  return rects;
+}
+
+function leftBleedOf(page: Page<Spread>, bleed: Bleed): number {
+  return page.side === PageSideOptions.LEFT_HAND ? bleed.outside : bleed.inside;
+}
+
+function rightBleedOf(page: Page<Spread>, bleed: Bleed): number {
+  return page.side === PageSideOptions.LEFT_HAND ? bleed.inside : bleed.outside;
 }
 
 function withSpreadPointCoordinates<T>(doc: Document, fn: () => T): T {
@@ -70,52 +112,22 @@ function withSpreadPointCoordinates<T>(doc: Document, fn: () => T): T {
   }
 }
 
-type Bleed = ReturnType<typeof readBleed>;
-
 function readBleed(dp: DocumentPreference) {
   return {
     top: dp.documentBleedTopOffset,
     bottom: dp.documentBleedBottomOffset,
     inside: dp.documentBleedInsideOrLeftOffset,
     outside: dp.documentBleedOutsideOrRightOffset,
-    facing: dp.facingPages,
   };
 }
 
-function spreadTrimBounds(spread: MasterSpread) {
-  const edge = { top: Infinity, left: Infinity, bottom: -Infinity, right: -Infinity };
-  for (let p = 0; p < spread.pages.length; p++) {
-    const [y1, x1, y2, x2] = spread.pages.item(p).bounds;
-    if (y1 === undefined || x1 === undefined || y2 === undefined || x2 === undefined) {
-      throw new Error("ページの bounds を取得できませんでした。");
-    }
-    edge.top = Math.min(edge.top, y1);
-    edge.left = Math.min(edge.left, x1);
-    edge.bottom = Math.max(edge.bottom, y2);
-    edge.right = Math.max(edge.right, x2);
-  }
-  return edge;
-}
-
-function sideOffsets(spread: MasterSpread, bleed: Bleed) {
-  if (!bleed.facing) {
-    return { left: bleed.inside, right: bleed.outside };
-  }
-  const first = spread.pages.item(0);
-  const last = spread.pages.item(spread.pages.length - 1);
-  return {
-    left: first.side === PageSideOptions.RIGHT_HAND ? bleed.inside : bleed.outside,
-    right: last.side === PageSideOptions.LEFT_HAND ? bleed.inside : bleed.outside,
-  };
-}
-
-function addGuide(spread: MasterSpread, orientation: HorizontalOrVertical, location: number) {
+function addGuide(spread: Spread, orientation: HorizontalOrVertical, location: number) {
   const guide = spread.guides.add(undefined, { orientation, location });
   guide.label = LABEL;
   guide.guideColor = GUIDE_COLOR;
 }
 
-function removeOldGuides(spread: MasterSpread) {
+function removeOldGuides(spread: Spread) {
   for (let i = spread.guides.length - 1; i >= 0; i--) {
     const guide = spread.guides.item(i);
     if (guide.label === LABEL) guide.remove();
@@ -135,22 +147,23 @@ function main() {
     return;
   }
 
-  const master = findActiveMaster();
-  if (!master) {
-    showMessage("ガイドを引きたい親ページを表示してから実行してください。");
+  const spread = findActiveSpread();
+  if (!spread) {
+    showMessage("ガイドを引きたいページを表示してから実行してください。");
     return;
   }
 
+  const doc = app.activeDocument;
   app.doScript(
     () => {
-      createBleedGuides(master);
+      createBleedGuides(doc, spread);
     },
     ScriptLanguage.UXPSCRIPT,
     [],
     UndoModes.ENTIRE_SCRIPT,
     "裁ち落としガイドを作成",
   );
-  showMessage(`親ページ「${master.name}」に裁ち落としガイドを作成しました。`);
+  showMessage("表示中のスプレッドに裁ち落としガイドを作成しました。");
 }
 
 main();
