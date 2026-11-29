@@ -26,8 +26,7 @@
   "sideEffects": false,
   "exports": {
     ".": {
-      "types": "./dist/guides-on-bleed.d.mts",
-      "import": "./dist/guides-on-bleed.mjs"
+      "default": "./dist/sushichan044-indesign-guides-on-bleed.idjs"
     },
     "./package.json": "./package.json"
   },
