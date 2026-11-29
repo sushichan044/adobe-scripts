@@ -1,47 +1,92 @@
-name: Publish to npm
+name: Release
 
 on:
   push:
-    branches:
-      - main
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
-defaults:
-  run:
-    shell: bash
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   release:
-    name: Release
-    if: github.repository == 'sushichan044/template-ts-lib-monorepo'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    permissions:
-      id-token: write
-      contents: write
-      packages: write
-      pull-requests: write
-      issues: read
+    if: github.repository == 'sushichan044/adobe-scripts' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-slim
+    outputs:
+      paths: ${{ steps.release.outputs.paths_released }}
+      releases: ${{ toJSON(steps.release.outputs) }}
     steps:
-      - name: Checkout Repo
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2
+        id: app-token
+        with:
+          app-id: ${{ vars.BOT_APP_ID }}
+          private-key: ${{ secrets.BOT_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-issues: write
+          permission-pull-requests: write
+      - uses: googleapis/release-please-action@5c625bfb5d1ff62eadeeb3772007f7f66fdcf071 # v4
+        id: release
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+
+  upload:
+    needs: release
+    if: needs.release.outputs.paths != '[]' && needs.release.outputs.paths != ''
+    runs-on: ubuntu-26.04-arm
+    steps:
+      - uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2
+        id: app-token
+        with:
+          app-id: ${{ vars.BOT_APP_ID }}
+          private-key: ${{ secrets.BOT_APP_PRIVATE_KEY }}
+          permission-contents: write
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - uses: ./.github/actions/setup-env
 
-      - name: Setup latest npm to use trusted publish
-        run: |
-          npm install -g npm@latest
-
-      - name: Create Release Pull Request or Publish to npm
-        id: changesets
-        uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
-        with:
-          publish: pnpm release
+      - name: Build and upload release assets
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          RELEASE_PATHS: ${{ needs.release.outputs.paths }}
+          RELEASE_OUTPUTS: ${{ needs.release.outputs.releases }}
+        run: |
+          mapfile -t paths < <(jq -r '.[]' <<< "$RELEASE_PATHS")
+          filters=()
+          for path in "${paths[@]}"; do
+            filters+=(--filter "./${path}...")
+          done
+          if ! vp run "${filters[@]}" --fail-if-no-match build; then
+            echo '::error::Failed to build release packages.'
+            exit 1
+          fi
+          shopt -s nullglob
+          for path in "${paths[@]}"; do
+            tag=$(jq -er --arg path "$path" '.[$path + "--tag_name"]' <<< "$RELEASE_OUTPUTS")
+            assets=("$path"/dist/*)
+            if (( ${#assets[@]} == 0 )); then
+              printf 'Package: %s\n' "$path"
+              echo '::error::No release assets found in the package dist directory.'
+              exit 1
+            fi
+            printf 'Release: %s\n' "$tag"
+            if ! existing=$(gh release view "$tag" --json assets --jq '[.assets[].name]'); then
+              echo '::error::Failed to inspect release assets.'
+              exit 1
+            fi
+            for asset in "${assets[@]}"; do
+              printf 'Asset: %s\n' "$asset"
+              if jq -e --arg name "${asset##*/}" 'index($name) != null' <<< "$existing" > /dev/null; then
+                echo '::notice::Release asset already exists; skipping upload.'
+              elif ! gh release upload "$tag" "$asset"; then
+                echo '::error::Failed to upload release asset.'
+                exit 1
+              fi
+            done
+            if ! gh release edit "$tag" --draft=false; then
+              echo '::error::Failed to publish draft release.'
+              exit 1
+            fi
+          done

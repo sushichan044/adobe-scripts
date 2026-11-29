@@ -1,0 +1,7 @@
+x-release-please-start-version
+SCRIPTMETA-DIST-BEGIN
+Script-ID=com.sushichan044.guides-on-bleed
+Version=0.0.0
+Latest-Page-URL=https://github.com/sushichan044/adobe-scripts/releases
+SCRIPTMETA-DIST-END
+x-release-please-end

@@ -50,5 +50,8 @@
     "typescript": "catalog:dev",
     "unplugin-unused": "catalog:dev",
     "vite-plus": "catalog:dev"
+  },
+  "scriptmeta": {
+    "id": "com.sushichan044.guides-on-bleed"
   }
 }
