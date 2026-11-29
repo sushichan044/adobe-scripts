@@ -8,37 +8,44 @@ import {
   UIColors,
   UndoModes,
 } from "indesign";
-import type { Document, DocumentPreference, Spread } from "indesign";
+import type {
+  Document,
+  DocumentPreference,
+  LayoutWindow,
+  MasterSpread,
+  StoryWindow,
+  Window,
+} from "indesign";
 
 const LABEL = "bleedGuide";
 const GUIDE_COLOR = UIColors.MAGENTA;
 
+function findActiveMaster(): MasterSpread | null {
+  const win = app.activeWindow;
+  if (!isLayoutWindow(win)) return null;
 
+  const spread = win.activeSpread;
+  return spread.constructorName === "MasterSpread" ? spread : null;
+}
 
-function createBleedGuides() {
+function isLayoutWindow(win: Window | LayoutWindow | StoryWindow): win is LayoutWindow {
+  return win.constructorName === "LayoutWindow";
+}
+
+function createBleedGuides(master: MasterSpread) {
   const doc = app.activeDocument;
-  const count = withSpreadPointCoordinates(doc, () => {
+  withSpreadPointCoordinates(doc, () => {
     const bleed = readBleed(doc.documentPreferences);
-    let added = 0;
+    removeOldGuides(master);
 
-    for (let i = 0; i < doc.spreads.length; i++) {
-      const spread = doc.spreads.item(i);
-      removeOldGuides(spread);
-      if (spread.pages.length === 0) continue;
+    const edge = spreadTrimBounds(master);
+    const lr = sideOffsets(master, bleed);
 
-      const edge = spreadTrimBounds(spread);
-      const lr = sideOffsets(spread, bleed);
-
-      addGuide(spread, HorizontalOrVertical.HORIZONTAL, edge.top - bleed.top);
-      addGuide(spread, HorizontalOrVertical.HORIZONTAL, edge.bottom + bleed.bottom);
-      addGuide(spread, HorizontalOrVertical.VERTICAL, edge.left - lr.left);
-      addGuide(spread, HorizontalOrVertical.VERTICAL, edge.right + lr.right);
-      added += 4;
-    }
-    return added;
+    addGuide(master, HorizontalOrVertical.HORIZONTAL, edge.top - bleed.top);
+    addGuide(master, HorizontalOrVertical.HORIZONTAL, edge.bottom + bleed.bottom);
+    addGuide(master, HorizontalOrVertical.VERTICAL, edge.left - lr.left);
+    addGuide(master, HorizontalOrVertical.VERTICAL, edge.right + lr.right);
   });
-
-  showMessage(`${count} 本の裁ち落としガイドを作成しました。`);
 }
 
 function withSpreadPointCoordinates<T>(doc: Document, fn: () => T): T {
@@ -75,7 +82,7 @@ function readBleed(dp: DocumentPreference) {
   };
 }
 
-function spreadTrimBounds(spread: Spread) {
+function spreadTrimBounds(spread: MasterSpread) {
   const edge = { top: Infinity, left: Infinity, bottom: -Infinity, right: -Infinity };
   for (let p = 0; p < spread.pages.length; p++) {
     const [y1, x1, y2, x2] = spread.pages.item(p).bounds;
@@ -90,7 +97,7 @@ function spreadTrimBounds(spread: Spread) {
   return edge;
 }
 
-function sideOffsets(spread: Spread, bleed: Bleed) {
+function sideOffsets(spread: MasterSpread, bleed: Bleed) {
   if (!bleed.facing) {
     return { left: bleed.inside, right: bleed.outside };
   }
@@ -102,13 +109,13 @@ function sideOffsets(spread: Spread, bleed: Bleed) {
   };
 }
 
-function addGuide(spread: Spread, orientation: HorizontalOrVertical, location: number) {
+function addGuide(spread: MasterSpread, orientation: HorizontalOrVertical, location: number) {
   const guide = spread.guides.add(undefined, { orientation, location });
   guide.label = LABEL;
   guide.guideColor = GUIDE_COLOR;
 }
 
-function removeOldGuides(spread: Spread) {
+function removeOldGuides(spread: MasterSpread) {
   for (let i = spread.guides.length - 1; i >= 0; i--) {
     const guide = spread.guides.item(i);
     if (guide.label === LABEL) guide.remove();
@@ -122,20 +129,28 @@ function showMessage(text: string) {
   dialog.destroy();
 }
 
-
 function main() {
   if (app.documents.length === 0) {
     showMessage("ドキュメントを開いてから実行してください。");
     return;
   }
 
+  const master = findActiveMaster();
+  if (!master) {
+    showMessage("ガイドを引きたい親ページを表示してから実行してください。");
+    return;
+  }
+
   app.doScript(
-    createBleedGuides,
+    () => {
+      createBleedGuides(master);
+    },
     ScriptLanguage.UXPSCRIPT,
     [],
     UndoModes.ENTIRE_SCRIPT,
     "裁ち落としガイドを作成",
   );
+  showMessage(`親ページ「${master.name}」に裁ち落としガイドを作成しました。`);
 }
 
 main();

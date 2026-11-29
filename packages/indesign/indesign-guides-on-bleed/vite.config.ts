@@ -13,6 +13,7 @@ export default defineConfig({
       platform: "neutral",
       sourcemap: false,
       treeshake: true,
+      target: "ES2020",
     },
   ],
 });
