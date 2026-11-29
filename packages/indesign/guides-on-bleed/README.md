@@ -4,4 +4,4 @@
 
 ## ダウンロード
 
-[リリースページ](https://github.com/sushichan044/adobe-scripts/releases/tag/indesign-guides-on-bleed-v0.2.0)から `.idjs` ファイルをダウンロードしてください。 <!-- x-release-please-version -->
+[リリースページ](https://github.com/sushichan044/adobe-scripts/releases/tag/indesign-guides-on-bleed-v0.2.1)から `.idjs` ファイルをダウンロードしてください。 <!-- x-release-please-version -->
