@@ -52,6 +52,6 @@
     "vite-plus": "catalog:dev"
   },
   "scriptmeta": {
-    "id": "com.sushichan044.guides-on-bleed"
+    "id": "dev.sushichan044.indesign.guides-on-bleed"
   }
 }
