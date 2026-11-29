@@ -16,3 +16,17 @@ Docs are local at `node_modules/vite-plus/docs` or online at https://viteplus.de
 - [ ] If setup, runtime, or package-manager behavior looks wrong, run `vp env doctor` and include its output when asking for help.
 
 <!--VITE PLUS END-->
+
+## References
+
+- [Adobe UXP API Reference](https://developer.adobe.com/uxp/uxp-api/)
+  - JavaScript: <https://developer.adobe.com/uxp/uxp-api/reference-js/>
+  - CSS: <https://developer.adobe.com/uxp/uxp-api/reference-css/>
+  - HTML: <https://developer.adobe.com/uxp/uxp-api/reference-html/>
+  - Spectrum: <https://developer.adobe.com/uxp/uxp-api/reference-spectrum/>
+    - Built-in Components, useful for building rich UI
+  - Photoshop: <https://developer.adobe.com/photoshop/uxp/2022/ps-reference/?aio_external>
+  - InDesign: <https://developer.adobe.com/indesign/uxp/dom/api/?aio_external>
+  - Premiere: <https://developer.adobe.com/premiere-pro/uxp/ppro-reference/?aio_external>
+  - MediaEncoder: <https://developer.adobe.com/media-encoder/uxp/media-encoder-api/?aio_external>
+  - AfterEffects: <https://developer.adobe.com/after-effects/uxp/after-effects-api/?aio_external>
