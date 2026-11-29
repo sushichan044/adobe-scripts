@@ -1,5 +1,5 @@
 {
-  "name": "@sushichan044/indesign-guides-on-bleed",
+  "name": "@sushichan044/guides-on-bleed",
   "version": "0.0.0",
   "private": true,
   "description": "",
@@ -26,8 +26,8 @@
   "sideEffects": false,
   "exports": {
     ".": {
-      "types": "./dist/indesign-guides-on-bleed.d.mts",
-      "import": "./dist/indesign-guides-on-bleed.mjs"
+      "types": "./dist/guides-on-bleed.d.mts",
+      "import": "./dist/guides-on-bleed.mjs"
     },
     "./package.json": "./package.json"
   },

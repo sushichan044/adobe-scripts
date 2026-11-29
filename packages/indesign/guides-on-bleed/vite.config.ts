@@ -6,7 +6,7 @@ export default defineConfig({
       clean: true,
       deps: { neverBundle: ["indesign", "uxp"] },
       dts: false,
-      entry: ["src/indesign-guides-on-bleed.ts"],
+      entry: ["src/guides-on-bleed.ts"],
       format: "cjs",
       minify: false,
       outExtensions: () => ({ js: ".idjs" }),
