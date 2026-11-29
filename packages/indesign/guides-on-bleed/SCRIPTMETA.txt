@@ -2,6 +2,5 @@ x-release-please-start-version
 SCRIPTMETA-DIST-BEGIN
 Script-ID=dev.sushichan044.indesign.guides-on-bleed
 Version=0.1.0
-Latest-Page-URL=https://github.com/sushichan044/adobe-scripts/releases
 SCRIPTMETA-DIST-END
 x-release-please-end
