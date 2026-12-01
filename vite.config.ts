@@ -16,7 +16,7 @@ export default defineConfig({
       perf: "error",
     },
     env: {
-      node: true,
+      browser: true,
     },
     options: {
       typeAware: true,

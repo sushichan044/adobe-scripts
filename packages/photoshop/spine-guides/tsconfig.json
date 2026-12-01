@@ -1,0 +1,11 @@
+{
+  "extends": "@virtual-live-lab/tsconfig/base",
+  "compilerOptions": {
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "types": ["@adobe/cc-ext-uxp-types", "@adobe-uxp-types/photoshop"],
+    "erasableSyntaxOnly": true
+  }
+}

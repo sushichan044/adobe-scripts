@@ -1,0 +1,30 @@
+{
+  "name": "@sushichan044/photoshop-spine-guides",
+  "version": "0.1.0",
+  "private": true,
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "default": "./dist/sushichan044-photoshop-spine-guides.psjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "vp pack"
+  },
+  "devDependencies": {
+    "@adobe-uxp-types/photoshop": "0.1.8",
+    "@adobe/cc-ext-uxp-types": "7.3.1",
+    "@sushichan044/tsdown-plugin-photoshop-uxp": "workspace:*",
+    "@virtual-live-lab/tsconfig": "catalog:dev",
+    "typescript": "catalog:dev",
+    "valibot": "1.5.0",
+    "vite-plus": "catalog:dev"
+  },
+  "scriptmeta": {
+    "id": "dev.sushichan044.photoshop.spine-guides"
+  }
+}

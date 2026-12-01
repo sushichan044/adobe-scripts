@@ -1,1 +1,4 @@
-{"packages/indesign/guides-on-bleed":"0.2.1"}
+{
+  "packages/indesign/guides-on-bleed": "0.2.1",
+  "packages/photoshop/spine-guides": "0.1.0"
+}
