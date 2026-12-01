@@ -22,12 +22,11 @@ async function askSpineWidth(maxWidthMm: number): Promise<number | undefined> {
   );
   const dialog = document.createElement("dialog") as HTMLDialogElement;
 
-  dialog.setAttribute("aria-label", "背幅ガイド");
   dialog.innerHTML = `
-    <sp-textfield id="spine-width" type="number" required>
+    <sp-textfield id="spine-width" type="number">
       <sp-label slot="label" isrequired="true">背幅 (mm)</sp-label>
     </sp-textfield>
-    <sp-body id="spine-error" role="alert"></sp-body>
+    <sp-body id="spine-error" size="XS"></sp-body>
     <sp-button-group>
       <sp-button id="spine-cancel" variant="secondary">キャンセル</sp-button>
       <sp-button id="spine-add" variant="cta">ガイドを追加</sp-button>
