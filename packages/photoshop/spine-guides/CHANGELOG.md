@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.2](https://github.com/sushichan044/adobe-scripts/compare/photoshop-spine-guides-v0.2.1...photoshop-spine-guides-v0.2.2) (2026-12-01)
+
+
+### Bug Fixes
+
+* auto set latest-page-url ([8a4e2cf](https://github.com/sushichan044/adobe-scripts/commit/8a4e2cf5468d397c4ba1d22910e91bf6fdc8902d))
+
 ## [0.2.1](https://github.com/sushichan044/adobe-scripts/compare/photoshop-spine-guides-v0.2.0...photoshop-spine-guides-v0.2.1) (2026-12-01)
 
 

@@ -8,7 +8,7 @@ Photoshop のキャンバス中央を基準に、入力した背幅の半分ず�
 
 ## ダウンロード
 
-[リリースページ](https://github.com/sushichan044/adobe-scripts/releases/tag/photoshop-spine-guides-v0.2.1)から `.psjs` ファイルをダウンロードしてください。 <!-- x-release-please-version -->
+[リリースページ](https://github.com/sushichan044/adobe-scripts/releases/tag/photoshop-spine-guides-v0.2.2)から `.psjs` ファイルをダウンロードしてください。 <!-- x-release-please-version -->
 
 ## 使い方
 
