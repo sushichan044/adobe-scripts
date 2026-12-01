@@ -42,7 +42,6 @@
   "devDependencies": {
     "@adobe/cc-ext-uxp-types": "7.3.1",
     "@arethetypeswrong/core": "catalog:dev",
-    "@types/node": "catalog:dev",
     "@virtual-live-lab/tsconfig": "catalog:dev",
     "indesign-uxp-types": "2.0.0",
     "publint": "catalog:dev",
