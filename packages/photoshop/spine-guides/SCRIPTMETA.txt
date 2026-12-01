@@ -2,5 +2,6 @@ x-release-please-start-version
 SCRIPTMETA-DIST-BEGIN
 Script-ID=dev.sushichan044.photoshop.spine-guides
 Version=0.2.1
+Latest-Page-URL=https://github.com/sushichan044/adobe-scripts/releases/download/photoshop-spine-guides-v0.2.1/sushichan044-photoshop-spine-guides.psjs
 SCRIPTMETA-DIST-END
 x-release-please-end
