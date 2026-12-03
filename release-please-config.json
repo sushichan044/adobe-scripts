@@ -5,8 +5,8 @@
   "force-tag-creation": true,
   "bump-minor-pre-major": true,
   "packages": {
-    "packages/indesign/guides-on-bleed": {
-      "component": "indesign-guides-on-bleed",
+    "packages/indesign/bleed-guides": {
+      "component": "indesign-bleed-guides",
       "initial-version": "0.1.0",
       "extra-files": [
         {

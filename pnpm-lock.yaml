@@ -200,7 +200,7 @@ importers:
         specifier: catalog:dev
         version: 1.9.0(@arethetypeswrong/core@0.18.5)(@types/node@26.6.11)(@vitest/ui@5.1.2)(publint@0.3.25)(typescript@7.0.2)(unplugin-unused@0.6.0(@arethetypeswrong/core@0.18.5)(@types/node@26.6.11)(publint@0.3.25)(rolldown@1.1.5)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.0))(yaml@2.9.0)
 
-  packages/indesign/guides-on-bleed:
+  packages/indesign/bleed-guides:
     devDependencies:
       '@adobe/cc-ext-uxp-types':
         specifier: 7.3.1

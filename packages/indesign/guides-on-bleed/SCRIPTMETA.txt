@@ -1,7 +1,0 @@
-x-release-please-start-version
-SCRIPTMETA-DIST-BEGIN
-Script-ID=dev.sushichan044.indesign.guides-on-bleed
-Version=0.2.2
-Latest-Page-URL=https://github.com/sushichan044/adobe-scripts/releases/download/indesign-guides-on-bleed-v0.2.2/sushichan044-indesign-guides-on-bleed.idjs
-SCRIPTMETA-DIST-END
-x-release-please-end

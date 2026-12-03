@@ -1,5 +1,5 @@
 {
-  "name": "@sushichan044/guides-on-bleed",
+  "name": "@sushichan044/indesign-bleed-guides",
   "version": "0.2.2",
   "private": true,
   "description": "",
@@ -16,7 +16,7 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/sushichan044/template-ts-lib-monorepo.git",
-    "directory": "packages/example"
+    "directory": "packages/indesign/bleed-guides"
   },
   "funding": "https://github.com/sponsors/sushichan044",
   "files": [
@@ -26,7 +26,7 @@
   "sideEffects": false,
   "exports": {
     ".": {
-      "default": "./dist/sushichan044-indesign-guides-on-bleed.idjs"
+      "default": "./dist/sushichan044-indesign-bleed-guides.idjs"
     },
     "./package.json": "./package.json"
   },
@@ -50,6 +50,6 @@
     "vite-plus": "catalog:dev"
   },
   "scriptmeta": {
-    "id": "dev.sushichan044.indesign.guides-on-bleed"
+    "id": "dev.sushichan044.indesign.bleed-guides"
   }
 }
