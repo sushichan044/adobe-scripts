@@ -1,7 +1,7 @@
 x-release-please-start-version
 SCRIPTMETA-DIST-BEGIN
 Script-ID=dev.sushichan044.photoshop.bleed-guides
-Version=0.1.0
-Latest-Page-URL=https://github.com/sushichan044/adobe-scripts/releases/download/photoshop-bleed-guides-v0.1.0/sushichan044-photoshop-bleed-guides.psjs
+Version=0.2.0
+Latest-Page-URL=https://github.com/sushichan044/adobe-scripts/releases/download/photoshop-bleed-guides-v0.2.0/sushichan044-photoshop-bleed-guides.psjs
 SCRIPTMETA-DIST-END
 x-release-please-end
