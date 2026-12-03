@@ -19,6 +19,20 @@
         }
       ]
     },
+    "packages/photoshop/bleed-guides": {
+      "component": "photoshop-bleed-guides",
+      "initial-version": "0.1.0",
+      "extra-files": [
+        {
+          "type": "generic",
+          "path": "SCRIPTMETA.txt"
+        },
+        {
+          "type": "generic",
+          "path": "README.md"
+        }
+      ]
+    },
     "packages/photoshop/spine-guides": {
       "component": "photoshop-spine-guides",
       "initial-version": "0.1.0",
