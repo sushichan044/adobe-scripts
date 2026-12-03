@@ -12,4 +12,4 @@
 
 ## ダウンロード
 
-[リリースページ](https://github.com/sushichan044/adobe-scripts/releases/tag/photoshop-bleed-guides-v0.1.0)から `.psjs` ファイルをダウンロードできます。 <!-- x-release-please-version -->
+[リリースページ](https://github.com/sushichan044/adobe-scripts/releases/tag/photoshop-bleed-guides-v0.2.0)から `.psjs` ファイルをダウンロードできます。 <!-- x-release-please-version -->
