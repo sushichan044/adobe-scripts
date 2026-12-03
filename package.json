@@ -14,5 +14,5 @@
     "typescript": "catalog:dev",
     "vite-plus": "catalog:dev"
   },
-  "packageManager": "pnpm@12.12.1"
+  "packageManager": "pnpm@12.24.0"
 }
