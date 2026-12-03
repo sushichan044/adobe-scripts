@@ -1,0 +1,18 @@
+{
+  "name": "@sushichan044/tsdown-plugin-scriptmeta",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@sushichan044/scriptmeta": "workspace:*"
+  },
+  "devDependencies": {
+    "vite-plus": "catalog:dev"
+  },
+  "peerDependencies": {
+    "vite-plus": "catalog:dev"
+  }
+}

@@ -1,7 +1,3 @@
-# template-ts-lib-monorepo
+# Adobe scripts
 
-## Overview
-
-This repository is a monorepo setup for developing TypeScript libraries, specifically tailored for ESLint configuration analysis and rule exploration. It leverages modern tools and practices to ensure efficient development, testing, and publishing workflows.
-
-You can get started with `tiged sushichan044/template-ts-lib-monorepo` to create your own project based on this template.
+This monorepo contains UXP scripts for Adobe applications. Run `vp install` to install dependencies and `vp run build` to build the scripts.

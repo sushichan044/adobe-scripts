@@ -2,20 +2,19 @@
   "name": "@sushichan044/indesign-bleed-guides",
   "version": "0.2.3",
   "private": true,
-  "description": "",
+  "description": "表示しているスプレッドの裁ち落とし位置にガイドを追加します。",
   "keywords": [],
-  "homepage": "https://github.com/sushichan044/template-ts-lib-monorepo#readme",
+  "homepage": "https://github.com/sushichan044/adobe-scripts/tree/main/packages/indesign/bleed-guides",
   "bugs": {
-    "url": "https://github.com/sushichan044/template-ts-lib-monorepo/issues"
+    "url": "https://github.com/sushichan044/adobe-scripts/issues"
   },
-  "license": "",
   "author": {
     "name": "sushichan044",
     "url": "https://github.com/sushichan044"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sushichan044/template-ts-lib-monorepo.git",
+    "url": "git+https://github.com/sushichan044/adobe-scripts.git",
     "directory": "packages/indesign/bleed-guides"
   },
   "funding": "https://github.com/sponsors/sushichan044",
@@ -42,6 +41,7 @@
   "devDependencies": {
     "@adobe/cc-ext-uxp-types": "7.3.1",
     "@arethetypeswrong/core": "catalog:dev",
+    "@sushichan044/tsdown-plugin-scriptmeta": "workspace:*",
     "@virtual-live-lab/tsconfig": "catalog:dev",
     "indesign-uxp-types": "2.0.0",
     "publint": "catalog:dev",
@@ -50,6 +50,8 @@
     "vite-plus": "catalog:dev"
   },
   "scriptmeta": {
-    "id": "dev.sushichan044.indesign.bleed-guides"
+    "id": "dev.sushichan044.indesign.bleed-guides",
+    "name": "裁ち落としガイド",
+    "targetApp": "InDesign"
   }
 }

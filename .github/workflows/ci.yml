@@ -33,6 +33,15 @@ jobs:
 
       - run: vp run build
 
+      - name: Check generated script metadata
+        run: |
+          changes=$(git status --porcelain --untracked-files=all -- 'packages/**/SCRIPTMETA.txt')
+          if [[ -n "$changes" ]]; then
+            printf '%s\n' "$changes"
+            echo '::error::Build changed script metadata; commit the generated files.'
+            exit 1
+          fi
+
       - run: vp check
 
       - run: vp test

@@ -2,6 +2,20 @@
   "name": "@sushichan044/photoshop-bleed-guides",
   "version": "0.2.0",
   "private": true,
+  "description": "キャンバスの四辺から、指定した塗り足し幅だけ内側にガイドを追加します。",
+  "homepage": "https://github.com/sushichan044/adobe-scripts/tree/main/packages/photoshop/bleed-guides",
+  "bugs": {
+    "url": "https://github.com/sushichan044/adobe-scripts/issues"
+  },
+  "author": {
+    "name": "sushichan044",
+    "url": "https://github.com/sushichan044"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sushichan044/adobe-scripts.git",
+    "directory": "packages/photoshop/bleed-guides"
+  },
   "files": [
     "dist"
   ],
@@ -19,12 +33,15 @@
     "@adobe-uxp-types/photoshop": "0.1.8",
     "@adobe/cc-ext-uxp-types": "7.3.1",
     "@sushichan044/tsdown-plugin-photoshop-uxp": "workspace:*",
+    "@sushichan044/tsdown-plugin-scriptmeta": "workspace:*",
     "@virtual-live-lab/tsconfig": "catalog:dev",
     "typescript": "catalog:dev",
     "valibot": "1.5.0",
     "vite-plus": "catalog:dev"
   },
   "scriptmeta": {
-    "id": "dev.sushichan044.photoshop.bleed-guides"
+    "id": "dev.sushichan044.photoshop.bleed-guides",
+    "name": "塗り足しガイド",
+    "targetApp": "Photoshop"
   }
 }

@@ -3,7 +3,7 @@ import type { TsdownPlugin } from "vite-plus/pack";
 
 export const photoshopUxp = (): TsdownPlugin => {
   return {
-    name: "photoshop-uxp-host-modules",
+    name: "sushichan044:photoshop-uxp-host-modules",
     resolveId(source) {
       if (source === "photoshop" || source === "uxp") {
         return { id: source, external: true };

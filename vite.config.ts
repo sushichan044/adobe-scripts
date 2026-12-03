@@ -80,8 +80,8 @@ export default defineConfig({
     projects: [
       {
         test: {
-          name: "example",
-          include: ["packages/example/**/*.test.{js,mjs,cjs,ts,mts,cts,jsx,tsx}"],
+          name: "internal",
+          include: ["packages/internal/**/*.test.{js,mjs,cjs,ts,mts,cts,jsx,tsx}"],
         },
       },
     ],

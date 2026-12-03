@@ -2,6 +2,20 @@
   "name": "@sushichan044/photoshop-spine-guides",
   "version": "0.2.2",
   "private": true,
+  "description": "キャンバス中央を基準に、入力した背幅の両端へ縦のガイドを追加します。",
+  "homepage": "https://github.com/sushichan044/adobe-scripts/tree/main/packages/photoshop/spine-guides",
+  "bugs": {
+    "url": "https://github.com/sushichan044/adobe-scripts/issues"
+  },
+  "author": {
+    "name": "sushichan044",
+    "url": "https://github.com/sushichan044"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sushichan044/adobe-scripts.git",
+    "directory": "packages/photoshop/spine-guides"
+  },
   "files": [
     "dist"
   ],
@@ -19,12 +33,15 @@
     "@adobe-uxp-types/photoshop": "0.1.8",
     "@adobe/cc-ext-uxp-types": "7.3.1",
     "@sushichan044/tsdown-plugin-photoshop-uxp": "workspace:*",
+    "@sushichan044/tsdown-plugin-scriptmeta": "workspace:*",
     "@virtual-live-lab/tsconfig": "catalog:dev",
     "typescript": "catalog:dev",
     "valibot": "1.5.0",
     "vite-plus": "catalog:dev"
   },
   "scriptmeta": {
-    "id": "dev.sushichan044.photoshop.spine-guides"
+    "id": "dev.sushichan044.photoshop.spine-guides",
+    "name": "背幅ガイド",
+    "targetApp": "Photoshop"
   }
 }
