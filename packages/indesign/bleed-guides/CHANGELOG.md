@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.3](https://github.com/sushichan044/adobe-scripts/compare/indesign-bleed-guides-v0.2.2...indesign-bleed-guides-v0.2.3) (2026-12-03)
+
+
+### Bug Fixes
+
+* rename indesign bleed script ([b78330a](https://github.com/sushichan044/adobe-scripts/commit/b78330a322a8f347f1818b411236449931274f40))
+
 ## [0.2.2](https://github.com/sushichan044/adobe-scripts/compare/indesign-guides-on-bleed-v0.2.1...indesign-guides-on-bleed-v0.2.2) (2026-12-01)
 
 
