@@ -10,6 +10,8 @@
     "@sushichan044/scriptmeta": "workspace:*"
   },
   "devDependencies": {
+    "@types/node": "catalog:dev",
+    "@virtual-live-lab/tsconfig": "catalog:dev",
     "vite-plus": "catalog:dev"
   },
   "peerDependencies": {
