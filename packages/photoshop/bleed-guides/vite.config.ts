@@ -10,7 +10,6 @@ export default defineConfig({
       plugins: [uxpScript({ host: "photoshop" }), scriptMetaPack(packageJson, import.meta.url)],
       deps: { onlyBundle: ["valibot"] },
       entry: ["src/sushichan044-photoshop-bleed-guides.ts"],
-      target: "ES2022",
       publint: true,
     },
   ],

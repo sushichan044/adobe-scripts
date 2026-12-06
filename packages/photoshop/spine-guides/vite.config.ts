@@ -11,7 +11,6 @@ export default defineConfig({
       deps: { onlyBundle: ["valibot"] },
       entry: ["src/sushichan044-photoshop-spine-guides.ts"],
       publint: true,
-      target: "ES2022",
     },
   ],
 });

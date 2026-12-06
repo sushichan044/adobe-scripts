@@ -27,6 +27,8 @@ export const uxpScript = (options: Options): TsdownPlugin => {
         deps: {
           neverBundle: Array.from(hostModules),
         },
+        // https://developer.adobe.com/uxp/guides/how-to/typescript/#use-typescript-with-a-build-step
+        target: "ES2020",
       };
     },
     resolveId(source) {

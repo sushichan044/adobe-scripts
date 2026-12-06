@@ -9,7 +9,6 @@ export default defineConfig({
     {
       plugins: [uxpScript({ host: "indesign" }), scriptMetaPack(packageJson, import.meta.url)],
       entry: ["src/sushichan044-indesign-bleed-guides.ts"],
-      target: "ES2020",
       publint: true,
     },
   ],
