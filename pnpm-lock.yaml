@@ -310,6 +310,9 @@ importers:
       '@virtual-live-lab/tsconfig':
         specifier: catalog:dev
         version: 2.1.23(typescript@7.0.2)
+      publint:
+        specifier: catalog:dev
+        version: 0.3.25
       typescript:
         specifier: catalog:dev
         version: 7.0.2
@@ -337,6 +340,9 @@ importers:
       '@virtual-live-lab/tsconfig':
         specifier: catalog:dev
         version: 2.1.23(typescript@7.0.2)
+      publint:
+        specifier: catalog:dev
+        version: 0.3.25
       typescript:
         specifier: catalog:dev
         version: 7.0.2
