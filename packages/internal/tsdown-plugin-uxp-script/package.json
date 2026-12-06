@@ -1,5 +1,5 @@
 {
-  "name": "@sushichan044/tsdown-plugin-photoshop-uxp",
+  "name": "@sushichan044/tsdown-plugin-uxp-script",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -7,6 +7,8 @@
     ".": "./src/index.ts"
   },
   "devDependencies": {
+    "@types/node": "catalog:dev",
+    "@virtual-live-lab/tsconfig": "catalog:dev",
     "vite-plus": "catalog:dev"
   },
   "peerDependencies": {

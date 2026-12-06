@@ -62,6 +62,10 @@ export default defineConfig({
     },
     overrides: [
       {
+        files: ["packages/**/src/**/*.ts"],
+        globals: { __dirname: "readonly", __filename: "readonly" },
+      },
+      {
         files: ["**/*.test.{js,mjs,cjs,ts,mts,cts,jsx,tsx}"],
         rules: {
           // Vitest fixtures require an object-destructuring first parameter; allow `({}, use) => {}`.

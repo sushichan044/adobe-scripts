@@ -1,11 +1,4 @@
 {
-  "extends": "@virtual-live-lab/tsconfig/base",
-  "compilerOptions": {
-    "module": "preserve",
-    "moduleResolution": "bundler",
-    "target": "ES2020",
-    "lib": ["ES2020"],
-    "types": ["indesign-uxp-types"],
-    "erasableSyntaxOnly": true
-  }
+  "extends": "../../../tsconfig.json",
+  "include": ["vite.config.ts"]
 }

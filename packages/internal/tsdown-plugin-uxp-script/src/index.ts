@@ -1,11 +1,32 @@
 import { Rolldown } from "vite-plus/pack";
 import type { TsdownPlugin } from "vite-plus/pack";
 
-export const photoshopUxp = (): TsdownPlugin => {
+type Host = "photoshop" | "indesign";
+
+const extensions = {
+  photoshop: ".psjs",
+  indesign: ".idjs",
+} as const satisfies Record<Host, string>;
+
+type Options = {
+  host: Host;
+};
+
+export const uxpScript = (options: Options): TsdownPlugin => {
+  const { host } = options;
+  const hostModules = new Set([host, "uxp"]);
   return {
-    name: "sushichan044:photoshop-uxp-host-modules",
+    name: "sushichan044:uxp-script",
+    tsdownConfig() {
+      return {
+        format: "esm",
+        platform: "neutral",
+        dts: false,
+        outExtensions: () => ({ js: extensions[host] }),
+      };
+    },
     resolveId(source) {
-      if (source === "photoshop" || source === "uxp") {
+      if (hostModules.has(source)) {
         return { id: source, external: true };
       }
       return null;
@@ -13,11 +34,15 @@ export const photoshopUxp = (): TsdownPlugin => {
     renderChunk(code) {
       const output = new Rolldown.RolldownMagicString(code);
       for (const statement of this.parse(code).body) {
-        if (
-          statement.type !== "ImportDeclaration" ||
-          (statement.source.value !== "photoshop" && statement.source.value !== "uxp")
-        ) {
+        if (statement.type.startsWith("Export")) {
+          this.error("UXP scripts cannot contain exports. Remove exports from the script entry.");
+        }
+        if (statement.type !== "ImportDeclaration") {
           continue;
+        }
+
+        if (!hostModules.has(statement.source.value)) {
+          this.error(`Cannot leave external module ${statement.source.value} in a UXP script.`);
         }
 
         const requireHost = `require(${JSON.stringify(statement.source.value)})`;
@@ -46,6 +71,12 @@ export const photoshopUxp = (): TsdownPlugin => {
       }
 
       return output.hasChanged() ? output : null;
+    },
+    generateBundle(_options, bundle) {
+      const chunks = Object.values(bundle).filter((item) => item.type === "chunk");
+      if (chunks.length !== 1 || chunks[0]?.dynamicImports.length) {
+        this.error("A UXP script must build to a single file without dynamic imports.");
+      }
     },
   };
 };

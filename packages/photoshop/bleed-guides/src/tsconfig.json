@@ -1,0 +1,9 @@
+{
+  "extends": "../tsconfig.json",
+  "include": ["**/*.ts", "../../../internal/uxp-script-types/globals.d.ts"],
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "types": ["@adobe/cc-ext-uxp-types", "@adobe-uxp-types/photoshop"]
+  }
+}

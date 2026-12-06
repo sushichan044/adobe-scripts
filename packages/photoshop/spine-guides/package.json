@@ -32,8 +32,8 @@
   "devDependencies": {
     "@adobe-uxp-types/photoshop": "0.1.8",
     "@adobe/cc-ext-uxp-types": "7.3.1",
-    "@sushichan044/tsdown-plugin-photoshop-uxp": "workspace:*",
     "@sushichan044/tsdown-plugin-scriptmeta": "workspace:*",
+    "@sushichan044/tsdown-plugin-uxp-script": "workspace:*",
     "@virtual-live-lab/tsconfig": "catalog:dev",
     "typescript": "catalog:dev",
     "valibot": "1.5.0",
