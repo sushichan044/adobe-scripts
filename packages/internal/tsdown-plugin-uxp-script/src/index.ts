@@ -1,28 +1,32 @@
 import { Rolldown } from "vite-plus/pack";
 import type { TsdownPlugin } from "vite-plus/pack";
 
-type Host = "photoshop" | "indesign";
+type SupportedHost = "photoshop" | "indesign";
 
 const extensions = {
   photoshop: ".psjs",
   indesign: ".idjs",
-} as const satisfies Record<Host, string>;
+} as const satisfies Record<SupportedHost, `.${string}`>;
 
 type Options = {
-  host: Host;
+  host: SupportedHost;
 };
 
 export const uxpScript = (options: Options): TsdownPlugin => {
   const { host } = options;
   const hostModules = new Set([host, "uxp"]);
+
   return {
     name: "sushichan044:uxp-script",
-    tsdownConfig() {
+    tsdownConfig: () => {
       return {
         format: "esm",
         platform: "neutral",
         dts: false,
         outExtensions: () => ({ js: extensions[host] }),
+        deps: {
+          neverBundle: Array.from(hostModules),
+        },
       };
     },
     resolveId(source) {
