@@ -29,6 +29,10 @@ export const uxpScript = (options: Options): TsdownPlugin => {
         },
         // https://developer.adobe.com/uxp/guides/how-to/typescript/#use-typescript-with-a-build-step
         target: "ES2020",
+        suppressWarnings: [
+          // https://developer.adobe.com/indesign/uxp/scripts/concepts/global-await
+          /Top-level await is not available in the configured target environment/,
+        ],
       };
     },
     resolveId(source) {
