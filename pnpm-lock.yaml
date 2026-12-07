@@ -258,8 +258,8 @@ importers:
   packages/internal/scriptmeta:
     dependencies:
       valibot:
-        specifier: 1.5.0
-        version: 1.5.0(typescript@7.0.2)
+        specifier: 1.6.0
+        version: 1.6.0(typescript@7.0.2)
     devDependencies:
       vite-plus:
         specifier: catalog:dev
@@ -317,8 +317,8 @@ importers:
         specifier: catalog:dev
         version: 7.0.2
       valibot:
-        specifier: 1.5.0
-        version: 1.5.0(typescript@7.0.2)
+        specifier: 1.6.0
+        version: 1.6.0(typescript@7.0.2)
       vite-plus:
         specifier: catalog:dev
         version: 1.9.0(@arethetypeswrong/core@0.18.5)(@types/node@26.6.11)(@vitest/ui@5.1.2)(publint@0.3.25)(typescript@7.0.2)(unplugin-unused@0.6.0(@voidzero-dev/vite-plus-core@8.4.0))
@@ -347,8 +347,8 @@ importers:
         specifier: catalog:dev
         version: 7.0.2
       valibot:
-        specifier: 1.5.0
-        version: 1.5.0(typescript@7.0.2)
+        specifier: 1.6.0
+        version: 1.6.0(typescript@7.0.2)
       vite-plus:
         specifier: catalog:dev
         version: 1.9.0(@arethetypeswrong/core@0.18.5)(@types/node@26.6.11)(@vitest/ui@5.1.2)(publint@0.3.25)(typescript@7.0.2)(unplugin-unused@0.6.0(@voidzero-dev/vite-plus-core@8.4.0))
@@ -1417,8 +1417,8 @@ packages:
       webpack:
         optional: true
 
-  valibot@1.5.0:
-    resolution: {integrity: sha512-nil6AkP2TChWL43Z5uJ6GTxX01CUA+g8LWUM+N/rB9NBbkUMaUsi9PUNzlUPgoKASgmx9f7eGOYpJ04/fSa6FQ==}
+  valibot@1.6.0:
+    resolution: {integrity: sha512-r8Cpu38zehdfONp8KbtWDDAFR3S3sklmSm0hAn61yC5WUKJvMr4LTds+c3kQqkjw4bKliHlo29doqZk0mbiTXQ==}
     peerDependencies:
       typescript: '>=5'
     peerDependenciesMeta:
@@ -2250,7 +2250,7 @@ snapshots:
     optionalDependencies:
       vite: '@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@26.6.11)(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(unplugin-unused@0.6.0)'
 
-  valibot@1.5.0(typescript@7.0.2):
+  valibot@1.6.0(typescript@7.0.2):
     optionalDependencies:
       typescript: 7.0.2
 
