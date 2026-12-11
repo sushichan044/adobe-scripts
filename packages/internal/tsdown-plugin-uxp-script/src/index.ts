@@ -35,14 +35,9 @@ export const uxpScript = (options: Options): TsdownPlugin => {
         ],
       };
     },
-    resolveId(source) {
-      if (hostModules.has(source)) {
-        return { id: source, external: true };
-      }
-      return null;
-    },
     renderChunk(code) {
       const output = new Rolldown.RolldownMagicString(code);
+
       for (const statement of this.parse(code).body) {
         if (statement.type.startsWith("Export")) {
           this.error("UXP scripts cannot contain exports. Remove exports from the script entry.");
@@ -51,6 +46,7 @@ export const uxpScript = (options: Options): TsdownPlugin => {
           continue;
         }
 
+        // 予期せず script に依存関係が残っているとエラーにする
         if (!hostModules.has(statement.source.value)) {
           this.error(`Cannot leave external module ${statement.source.value} in a UXP script.`);
         }
@@ -84,6 +80,7 @@ export const uxpScript = (options: Options): TsdownPlugin => {
     },
     generateBundle(_options, bundle) {
       const chunks = Object.values(bundle).filter((item) => item.type === "chunk");
+      // 予期せず script に依存関係が残っているとエラーにする
       if (chunks.length !== 1 || chunks[0]?.dynamicImports.length) {
         this.error("A UXP script must build to a single file without dynamic imports.");
       }
