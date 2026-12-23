@@ -1,6 +1,6 @@
 {
   "name": "@sushichan044/photoshop-nikko-cover-guides",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "日光企画の表紙トンボに、背幅の両端・仕上がり線・各表紙のセンターを示す縦のガイドを追加します。",
   "homepage": "https://github.com/sushichan044/adobe-scripts/tree/main/packages/photoshop/nikko-cover-guides",

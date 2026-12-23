@@ -22,7 +22,7 @@
 
 ## ダウンロード
 
-[リリースページ](https://github.com/sushichan044/adobe-scripts/releases/tag/photoshop-nikko-cover-guides-v0.0.0)から `.psjs` ファイルをダウンロードしてください。 <!-- x-release-please-version -->
+[リリースページ](https://github.com/sushichan044/adobe-scripts/releases/tag/photoshop-nikko-cover-guides-v0.1.0)から `.psjs` ファイルをダウンロードしてください。 <!-- x-release-please-version -->
 
 ## 使い方
 
