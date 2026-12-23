@@ -10,6 +10,9 @@ declare global {
   }
 }
 
+// UXP の型定義に sp-picker がないため、使うものだけを宣言する。
+type SpectrumPicker = Element & { selectedIndex: number };
+
 type BookFormat = {
   name: string;
   /**
@@ -50,13 +53,21 @@ async function askCoverSettings(canvasWidthMm: number): Promise<CoverSettings | 
     v.gtValue(0, invalidWidth),
     v.maxValue(MAX_SPINE_WIDTH_MM, `背幅は ${MAX_SPINE_WIDTH_MM} mm 以下にしてください。`),
   );
+  // 開いているトンボの判型を初期値にする。該当がなければ未選択のままにする。
+  const initialIndex = bookFormats.findIndex(
+    ({ templateWidthMm }) => Math.abs(templateWidthMm - canvasWidthMm) < 1,
+  );
+  const formatItems = bookFormats.map(
+    ({ name }, index) =>
+      `<sp-menu-item${index === initialIndex ? " selected" : ""}>${name}</sp-menu-item>`,
+  );
   const dialog = document.createElement("dialog") as HTMLDialogElement;
 
   dialog.innerHTML = `
-    <sp-label isrequired="true">判型</sp-label>
-    <select id="cover-format">
-      ${bookFormats.map(({ name }) => `<option value="${name}">${name}</option>`).join("")}
-    </select>
+    <sp-picker id="cover-format" placeholder="判型を選択">
+      <sp-label slot="label" isrequired="true">判型</sp-label>
+      <sp-menu slot="options">${formatItems.join("")}</sp-menu>
+    </sp-picker>
     <sp-textfield id="cover-spine-width" type="number">
       <sp-label slot="label" isrequired="true">背幅 (mm)</sp-label>
     </sp-textfield>
@@ -66,7 +77,7 @@ async function askCoverSettings(canvasWidthMm: number): Promise<CoverSettings | 
       <sp-button id="cover-add" variant="cta">ガイドを追加</sp-button>
     </sp-button-group>
   `;
-  const formatSelect = dialog.querySelector("#cover-format") as HTMLSelectElement;
+  const formatPicker = dialog.querySelector("#cover-format") as SpectrumPicker;
   const input = dialog.querySelector("#cover-spine-width");
   const error = dialog.querySelector("#cover-error");
   const cancel = dialog.querySelector("#cover-cancel");
@@ -82,7 +93,7 @@ async function askCoverSettings(canvasWidthMm: number): Promise<CoverSettings | 
   });
   add.addEventListener("click", () => {
     clearError();
-    const format = bookFormats[formatSelect.selectedIndex];
+    const format = bookFormats[formatPicker.selectedIndex];
     if (!format) {
       error.textContent = "判型を選択してください。";
       return;
@@ -102,13 +113,10 @@ async function askCoverSettings(canvasWidthMm: number): Promise<CoverSettings | 
     dialog.close({ format, spineWidthMm: result.output } satisfies CoverSettings);
   });
   input.addEventListener("input", clearError);
-  formatSelect.addEventListener("change", clearError);
+  formatPicker.addEventListener("change", clearError);
 
   document.body.appendChild(dialog);
-  // 開いているトンボの判型を初期値にする。該当がなければ未選択のままにする。
-  formatSelect.selectedIndex = bookFormats.findIndex(
-    ({ templateWidthMm }) => Math.abs(templateWidthMm - canvasWidthMm) < 1,
-  );
+  if (initialIndex !== -1) formatPicker.selectedIndex = initialIndex;
   try {
     const result = await dialog.showModal({ lockDocumentFocus: true });
     return typeof result === "object" && result !== null ? (result as CoverSettings) : undefined;
