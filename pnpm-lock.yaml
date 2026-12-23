@@ -323,6 +323,36 @@ importers:
         specifier: catalog:dev
         version: 1.9.0(@arethetypeswrong/core@0.18.5)(@types/node@26.6.11)(@vitest/ui@5.1.2)(publint@0.3.25)(typescript@7.0.2)(unplugin-unused@0.6.0(@voidzero-dev/vite-plus-core@8.4.0))
 
+  packages/photoshop/nikko-cover-guides:
+    devDependencies:
+      '@adobe-uxp-types/photoshop':
+        specifier: 0.1.8
+        version: 0.1.8(@adobe-uxp-types/uxp@0.1.4)
+      '@adobe/cc-ext-uxp-types':
+        specifier: 7.3.1
+        version: 7.3.1
+      '@sushichan044/tsdown-plugin-scriptmeta':
+        specifier: workspace:*
+        version: link:../../internal/tsdown-plugin-scriptmeta
+      '@sushichan044/tsdown-plugin-uxp-script':
+        specifier: workspace:*
+        version: link:../../internal/tsdown-plugin-uxp-script
+      '@virtual-live-lab/tsconfig':
+        specifier: catalog:dev
+        version: 2.1.23(typescript@7.0.2)
+      publint:
+        specifier: catalog:dev
+        version: 0.3.25
+      typescript:
+        specifier: catalog:dev
+        version: 7.0.2
+      valibot:
+        specifier: 1.5.0
+        version: 1.5.0(typescript@7.0.2)
+      vite-plus:
+        specifier: catalog:dev
+        version: 1.9.0(@arethetypeswrong/core@0.18.5)(@types/node@26.6.11)(@vitest/ui@5.1.2)(publint@0.3.25)(typescript@7.0.2)(unplugin-unused@0.6.0(@voidzero-dev/vite-plus-core@8.4.0))
+
   packages/photoshop/spine-guides:
     devDependencies:
       '@adobe-uxp-types/photoshop':
